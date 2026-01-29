@@ -52,8 +52,11 @@ def health():
     """Health check endpoint for monitoring"""
     return jsonify({'status': 'healthy', 'service': 'DDI Predictor'}), 200
 
-@app.route('/api/predict', methods=['POST'])
+@app.route('/api/predict', methods=['GET', 'POST'])
 def predict():
+    if request.method == 'GET':
+        return jsonify({'message': 'This endpoint only accepts POST requests with JSON data'}), 200
+    
     data = request.json or {}
     drug1 = data.get('drug1', '').strip()
     drug2 = data.get('drug2', '').strip()
